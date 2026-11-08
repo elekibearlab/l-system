@@ -160,6 +160,40 @@
   background: var(--color-bg);
 }
 
+.textField {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.text {
+  width: 100%;
+  box-sizing: border-box;
+  padding: var(--space-1) var(--space-2);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  background: var(--color-bg);
+  color: var(--color-ink);
+  font-family: var(--font-mono);
+  font-size: var(--font-label);
+  resize: vertical;
+}
+
+.invalid {
+  border-color: #e5484d;
+}
+
+.error {
+  color: #e5484d;
+  font-size: var(--font-label);
+}
+
+.hint {
+  color: var(--color-ink-sub);
+  font-size: var(--font-label);
+  line-height: 1.5;
+  white-space: pre-line;
+}
+
 .toggle {
   display: flex;
   align-items: center;

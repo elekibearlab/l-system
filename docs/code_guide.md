@@ -11,6 +11,7 @@ React は画面の組み立てと操作パネルだけを担当し、描画は T
 src/
   core/        ロジック。React も three も import しない。まずここを読む
     lsystem.ts              文法 → 書き換え（`expand`）→ 亀の解釈（`interpret`）→ 外枠（`bounds`）。まずここを読む
+    grammarText.ts          規則と文字列の変換（`formatRules` / `parseRules`）。画面で規則を書き換えるために使う
     random.ts               種つきの乱数（規則が複数あるときの選び方）
   data/
     presets.ts           名前つきのプリセット

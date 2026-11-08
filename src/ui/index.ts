@@ -4,5 +4,6 @@ export { ButtonGrid, ButtonRow, Section } from './Section';
 export { Select } from './Select';
 export { Slider } from './Slider';
 export { Stats } from './Stats';
+export { TextField } from './TextField';
 export { Toggle } from './Toggle';
 export { Workspace } from './Workspace';

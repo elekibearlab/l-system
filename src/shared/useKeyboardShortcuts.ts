@@ -15,6 +15,14 @@ export function useKeyboardShortcuts(shortcuts: Shortcuts) {
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
+      // Typing in a text box must not play, stop or switch the shape
+      const target = event.target;
+      if (target instanceof HTMLInputElement && target.type === 'text') {
+        return;
+      }
+      if (target instanceof HTMLTextAreaElement) {
+        return;
+      }
       if (event.repeat && event.code !== 'ArrowRight') {
         return;
       }

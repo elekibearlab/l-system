@@ -5,6 +5,7 @@ import { FIRST_SEED, PRESETS_3D, type Preset } from '@/data/presets';
 import { Workspace } from '@/ui';
 import { t } from '@/shared/i18n';
 import type { Palette } from '@/shared/palette';
+import { useGrammarEditor } from '@/shared/useGrammarEditor';
 import { useKeyboardShortcuts } from '@/shared/useKeyboardShortcuts';
 import type { DrawSceneHandle, DrawStats, Look } from './types';
 import { DrawCanvas } from './components/DrawCanvas';
@@ -24,6 +25,7 @@ export function LSystem3D() {
   const [preset, setPreset] = useState<Preset>(FIRST_PRESET);
   const [iterations, setIterations] = useState(FIRST_PRESET.iterations);
   const [angle, setAngle] = useState(FIRST_PRESET.grammar.angle);
+  const editor = useGrammarEditor(FIRST_PRESET.grammar);
   const [seed, setSeed] = useState(FIRST_SEED);
   const [thickness, setThickness] = useState(1);
   const [palette, setPalette] = useState<Palette>(FIRST_PRESET.palette);
@@ -33,10 +35,10 @@ export function LSystem3D() {
   const [stats, setStats] = useState<DrawStats>({ shown: 0, total: 0, fps: 0 });
 
   const drawing = useMemo(() => {
-    const grammar = { ...preset.grammar, angle };
+    const grammar = { axiom: editor.axiom, rules: editor.rules, angle, shrink: editor.shrink };
     const result = expand(grammar, iterations, createRandom(seed));
     return { segments: interpret(result.text, grammar), done: result.iterations };
-  }, [preset, angle, iterations, seed]);
+  }, [editor.axiom, editor.rules, editor.shrink, angle, iterations, seed]);
 
   const look = useMemo<Look>(
     () => ({
@@ -44,9 +46,9 @@ export function LSystem3D() {
       colorBy: preset.colorBy,
       width: preset.width,
       thickness,
-      shrink: preset.grammar.shrink,
+      shrink: editor.shrink,
     }),
-    [palette, preset, thickness],
+    [palette, preset, thickness, editor.shrink],
   );
 
   const actions = {
@@ -55,6 +57,7 @@ export function LSystem3D() {
       setPreset(next);
       setIterations(next.iterations);
       setAngle(next.grammar.angle);
+      editor.reset(next.grammar);
       setPalette(next.palette);
       setRunning(true);
     },
@@ -108,6 +111,10 @@ export function LSystem3D() {
           iterations={iterations}
           doneIterations={drawing.done}
           angle={angle}
+          axiom={editor.axiom}
+          rulesText={editor.rulesText}
+          rulesError={editor.error}
+          shrink={editor.shrink}
           seed={seed}
           thickness={thickness}
           palette={palette}
@@ -121,6 +128,9 @@ export function LSystem3D() {
           onSpeedChange={setSpeed}
           onIterationsChange={setIterations}
           onAngleChange={setAngle}
+          onAxiomChange={editor.setAxiom}
+          onRulesChange={editor.editRules}
+          onShrinkChange={editor.setShrink}
           onSeedChange={setSeed}
           onThicknessChange={setThickness}
           onPaletteChange={setPalette}
