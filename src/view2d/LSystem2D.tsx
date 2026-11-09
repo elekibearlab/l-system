@@ -68,7 +68,7 @@ export function LSystem2D() {
   useKeyboardShortcuts({
     Space: actions.toggleRunning,
     KeyR: actions.replay,
-    // 1–6 pick a shape
+    // 1–9 pick a shape (the later presets are chosen with the buttons)
     ...Object.fromEntries(
       PRESETS_2D.map((item, i) => [`Digit${i + 1}`, () => actions.choosePreset(item)]),
     ),
