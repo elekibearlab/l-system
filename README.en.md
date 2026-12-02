@@ -2,8 +2,8 @@ English | [日本語](README.md)
 
 # L-System — 2D / 3D
 
-A system that builds plants and fractals from nothing but text-rewriting rules.\
-A rule like "F → F+F--F+F" rewrites a string again and again, and the final string is read as commands (go forward, turn left, start a branch) for a turtle that draws the lines.\
+A sample of an "L-System", which builds plants and fractals from nothing but text-rewriting rules.\
+Starting from a rule like "F → F+F--F+F", the text is rewritten a few times, and the result is read as commands for a turtle that draws the lines.\
 The menu at the top switches between 2D and 3D.
 
 - **Try it in your browser**
@@ -17,13 +17,12 @@ The menu at the top switches between 2D and 3D.
 ## Features
 
 - **Basics**
-  - 2D: fractal plant, random tree, weed, Koch snowflake, Sierpinski triangle, dragon curve
-  - 3D: 3D tree, 3D bush (random), 3D Hilbert curve
-  - The lines are drawn one by one (speed and replay)
-- **See and edit the rules**
-  - The axiom and rewriting rules are shown as text under "Rules"
-  - Edit them and the drawing changes at once (`F -> FF`; weighted variants like `X -> 3: F[+X]`)
-  - A wrong line turns red, and the last drawing stays until it is fixed
+  - Look through the 2D and 3D presets
+  - Rewrite the rules, starting from a preset's rules
+  - Draw the lines one by one (speed and replay)
+- **Presets**
+  - 2D: fractal plant, tree, weed, Koch snowflake, Sierpinski triangle, dragon curve
+  - 3D: tree, bush, Hilbert curve
 - **Parameters**
   - Iterations, angle, shrink, seed (for rules that pick at random) and thickness
   - Colors: plant, aurora, ember, black and white
@@ -71,12 +70,12 @@ tests/       Tests
 
 The logic is in `src/core/`. It doesn't depend on any framework or on three, so reading it shows how it all works.
 
-1. **[`src/core/lsystem.ts`](src/core/lsystem.ts)** — rewrite the text (`expand`) → let a turtle walk it and make lines (`interpret`) → measure the box around everything (`bounds`). 2D and 3D use the same code
-2. **[`src/data/presets.ts`](src/data/presets.ts)** — grammar presets (axiom, rules, angle), split into 2D and 3D
+1. **[`src/core/lsystem.ts`](src/core/lsystem.ts)** — rewrite the text (`expand`) → make lines with a turtle (`interpret`) → measure the overall size (`bounds`). 2D and 3D share the same process.
+2. **[`src/data/presets.ts`](src/data/presets.ts)** — grammar presets (axiom, rules, angle)
 3. **[`src/shared/palette.ts`](src/shared/palette.ts)** — the table that turns branch depth into color
 4. **[`src/view2d/scene/useDrawScene.ts`](src/view2d/scene/useDrawScene.ts)** and **[`src/view3d/scene/useDrawScene.ts`](src/view3d/scene/useDrawScene.ts)** — show the lines little by little so the drawing seems to grow
 
-An L-System has two stages.
+An L-System mainly has two stages.
 
 **1. Rewriting (`expand`)** — Every symbol is replaced by another text according to the rules, all at the same time. Then it repeats.
 
@@ -90,7 +89,7 @@ rule        F → F[+F]F[-F]F
 A rule can have several variants with weights. One is picked at random by weight (a stochastic L-System). The random function is seeded, so the same picture can be made again.\
 If the text would pass `MAX_SYMBOLS`, it stops one round early. A large number of rounds never freezes the page.
 
-**2. The turtle (`interpret`)** — A turtle reads the text from the start and walks.
+**2. The turtle (`interpret`)** — A turtle reads the text from the start and draws lines.
 
 | Symbol | Move |
 | --- | --- |
@@ -102,7 +101,7 @@ If the text would pass `MAX_SYMBOLS`, it stops one round early. A large number o
 | `\|` | Turn around |
 | `[` `]` | Save the place and direction / go back to it (a branch) |
 
-Symbols like `X` and `A` are only for rewriting. The turtle ignores them.\
+Symbols like `X` and `A` are only for rewriting and are ignored here.\
 The number of `[` is the depth, and each level is `shrink` times shorter. The depth is saved for every line and is also used for color.
 
 In 3D the turtle holds three unit vectors (heading, left and up), and each turn just calls `rotate` on two of them. The only difference from 2D is which axis it turns around.
