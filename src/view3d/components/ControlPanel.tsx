@@ -54,8 +54,8 @@ type Props = {
  * @param props.iterations         Rounds asked for
  * @param props.doneIterations     Rounds really done
  * @param props.angle              Turning angle (degrees)
- * @param props.axiom              Start text
- * @param props.rulesText          Rewriting rules as text
+ * @param props.axiom              Axiom (the start string)
+ * @param props.rulesText          Production rules as text
  * @param props.rulesError         Message when the rules text has a mistake
  * @param props.shrink             How much shorter each branch is
  * @param props.seed               Seed for rules that pick at random
@@ -71,7 +71,7 @@ type Props = {
  * @param props.onSpeedChange      Changes the speed
  * @param props.onIterationsChange Changes the rounds
  * @param props.onAngleChange      Changes the angle
- * @param props.onAxiomChange      Changes the start text
+ * @param props.onAxiomChange      Changes the axiom
  * @param props.onRulesChange      Changes the rules text
  * @param props.onShrinkChange     Changes the shrink
  * @param props.onSeedChange       Changes the seed
@@ -131,19 +131,19 @@ export function ControlPanel(props: Props) {
         </ButtonGrid>
       </Section>
 
-      <Section title={t({ ja: '規則（書き換えられる）', en: 'Rules (editable)' })}>
+      <Section title={t({ ja: 'ルール（編集できる）', en: 'Rules (editable)' })}>
         <TextField
-          label={t({ ja: '最初の文字', en: 'Axiom' })}
+          label={t({ ja: 'アクシオム', en: 'Axiom' })}
           value={props.axiom}
           onChange={props.onAxiomChange}
         />
         <TextField
-          label={t({ ja: '書き換え規則', en: 'Rewriting rules' })}
+          label={t({ ja: 'プロダクションルール', en: 'Production rules' })}
           value={props.rulesText}
           rows={Math.max(3, props.rulesText.split('\n').length)}
           error={props.rulesError}
           hint={t({
-            ja: '1 行に 1 つ。例: F -> FF\n候補を重みつきで並べると確率で選ぶ: X -> 3: F[+X]\nF G: 進んで線を引く　f: 線なしで進む\n+ -: 左右へ曲がる　& ^: 下・上へ傾ける　\\ /: 左・右へ回す\n|: 反対向き　[ ]: 枝分かれ\nX A など: 書き換え専用（亀は無視）',
+            ja: '1 行に 1 つ。例: F -> FF\n候補を重みつきで並べると確率で選ぶ: X -> 3: F[+X]\nF G: 進んで線を引く　f: 線なしで進む\n+ -: 左右へ曲がる　& ^: 下・上へ傾ける　\\ /: 左・右へ回す\n|: 反対向き　[ ]: 枝分かれ\nX A など: 置き換え専用（タートルは無視）',
             en: 'One per line. Example: F -> FF\nSeveral lines with a weight pick at random: X -> 3: F[+X]\nF G: go forward and draw   f: go without drawing\n+ -: turn left / right   & ^: pitch down / up   \\ /: roll\n|: turn around   [ ]: branch\nX A etc.: for rewriting only (ignored by the turtle)',
           })}
           onChange={props.onRulesChange}
@@ -161,7 +161,7 @@ export function ControlPanel(props: Props) {
 
       <Section title={t({ ja: '数値', en: 'Numbers' })}>
         <Slider
-          label={t({ ja: '書き換えの回数', en: 'Iterations' })}
+          label={t({ ja: '置き換えの回数', en: 'Iterations' })}
           value={props.iterations}
           min={0}
           max={props.maxIterations}
@@ -185,7 +185,7 @@ export function ControlPanel(props: Props) {
           onChange={props.onAngleChange}
         />
         <Slider
-          label={t({ ja: '種', en: 'Seed' })}
+          label={t({ ja: 'シード', en: 'Seed' })}
           value={props.seed}
           min={1}
           max={99}

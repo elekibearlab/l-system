@@ -2,7 +2,7 @@ import type { Grammar } from '@/core/lsystem';
 import type { LocalizedText } from '@/shared/i18n';
 import type { Palette } from '@/shared/palette';
 
-/** One rewriting rule with a single result, which is most rules */
+/** One production rule with a single result, which is most rules */
 const rule = (from: string, text: string) => ({ from, to: [{ text, weight: 1 }] });
 
 /**
@@ -35,7 +35,7 @@ export const PRESETS_2D: Preset[] = [
     id: 'plant',
     name: { ja: '植物', en: 'Fractal plant' },
     description: {
-      ja: 'X が枝を生み、F がのびる。たった 2 つの規則が草のような姿になる',
+      ja: 'X が枝を生み、F がのびる。たった 2 つのルールが草のような姿になる',
       en: 'X makes branches and F grows longer. Two rules are enough for a plant',
     },
     grammar: {
@@ -54,7 +54,7 @@ export const PRESETS_2D: Preset[] = [
     id: 'tree',
     name: { ja: '木（ゆらぎ）', en: 'Random tree' },
     description: {
-      ja: '規則が 3 通りあって、そのつど選ぶ。種を変えると別の木になる',
+      ja: 'ルールが 3 通りあって、そのつど選ぶ。シードを変えると別の木になる',
       en: 'The rule has three versions and picks one each time. Another seed grows another tree',
     },
     grammar: {
@@ -253,7 +253,7 @@ export const PRESETS_2D: Preset[] = [
     id: 'arrowhead',
     name: { ja: 'シェルピンスキーの矢じり', en: 'Sierpinski arrowhead' },
     description: {
-      ja: '2 つの規則を入れ替えて使うだけで、三角形のすき間だらけの形になる',
+      ja: '2 つのルールを入れ替えて使うだけで、三角形のすき間だらけの形になる',
       en: 'Two rules that swap roles draw the same lacy triangle as before',
     },
     grammar: {
@@ -313,7 +313,7 @@ export const PRESETS_3D: Preset[] = [
     id: 'bush3d',
     name: { ja: '3D の茂み（ゆらぎ）', en: '3D bush' },
     description: {
-      ja: '2 通りの規則から選ぶので、形がそろわない自然な茂みになる',
+      ja: '2 通りのルールから選ぶので、形がそろわない自然な茂みになる',
       en: 'Two versions of the rule are mixed, so the bush is not quite regular',
     },
     grammar: {

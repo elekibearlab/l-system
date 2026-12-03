@@ -2,7 +2,7 @@ English | [日本語](README.md)
 
 # L-System — 2D / 3D
 
-A sample of an "L-System", which builds plants and fractals from nothing but text-rewriting rules.\
+A sample of an "L-System", which builds plants and fractals from nothing but text-rewriting rules (production rules).\
 Starting from a rule like "F → F+F--F+F", the text is rewritten a few times, and the result is read as commands for a turtle that draws the lines.\
 The menu at the top switches between 2D and 3D.
 
@@ -71,7 +71,7 @@ tests/       Tests
 The logic is in `src/core/`. It doesn't depend on any framework or on three, so reading it shows how it all works.
 
 1. **[`src/core/lsystem.ts`](src/core/lsystem.ts)** — rewrite the text (`expand`) → make lines with a turtle (`interpret`) → measure the overall size (`bounds`). 2D and 3D share the same process.
-2. **[`src/data/presets.ts`](src/data/presets.ts)** — grammar presets (axiom, rules, angle)
+2. **[`src/data/presets.ts`](src/data/presets.ts)** — grammar presets (axiom, production rules, angle)
 3. **[`src/shared/palette.ts`](src/shared/palette.ts)** — the table that turns branch depth into color
 4. **[`src/view2d/scene/useDrawScene.ts`](src/view2d/scene/useDrawScene.ts)** and **[`src/view3d/scene/useDrawScene.ts`](src/view3d/scene/useDrawScene.ts)** — show the lines little by little so the drawing seems to grow
 

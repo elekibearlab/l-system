@@ -1,7 +1,7 @@
 /** One way a symbol can be rewritten. With several variants, one is picked at random by weight */
 export type Variant = { text: string; weight: number };
 
-/** A rewriting rule: every `from` in the text becomes one of its variants */
+/** A production rule: every `from` in the text becomes one of its variants */
 export type Rule = { from: string; to: Variant[] };
 
 /**
